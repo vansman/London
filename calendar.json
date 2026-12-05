@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-05T19:26:40.038Z",
+  "updatedAt": "2026-12-05T19:30:38.934Z",
   "events": [
-    {
-      "startMs": 1796464800000,
-      "allDay": false,
-      "title": "Speed Work",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1796464800000,
       "allDay": false,
@@ -16,100 +9,9 @@
       "cssClass": "cal-amber"
     },
     {
-      "startMs": 1796472000000,
-      "allDay": false,
-      "title": "Run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796547600000,
-      "allDay": false,
-      "title": "Long run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796558400000,
-      "allDay": false,
-      "title": "Long Run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796585400000,
+      "startMs": 1796589000000,
       "allDay": false,
       "title": "New Zealand time",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796601600000,
-      "allDay": true,
-      "title": "1Rebel",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796666400000,
-      "allDay": false,
-      "title": "Netball",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796684400000,
-      "allDay": true,
-      "title": "Order Gousto",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796731200000,
-      "allDay": false,
-      "title": "Run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796756400000,
-      "allDay": false,
-      "title": "Easy run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796805000000,
-      "allDay": false,
-      "title": "Aspire Planning and Advisory",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796814000000,
-      "allDay": false,
-      "title": "DTM",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796842800000,
-      "allDay": false,
-      "title": "Fast run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796843700000,
-      "allDay": false,
-      "title": "Touch",
-      "owner": "Amber",
-      "cssClass": "cal-amber"
-    },
-    {
-      "startMs": 1796925600000,
-      "allDay": false,
-      "title": "Finance course",
       "owner": "Alex",
       "cssClass": "cal-alex"
     },
@@ -135,13 +37,6 @@
       "cssClass": "cal-alex"
     },
     {
-      "startMs": 1797069600000,
-      "allDay": false,
-      "title": "Speed Work",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
       "startMs": 1797073200000,
       "allDay": false,
       "title": "Amber haircut",
@@ -149,67 +44,39 @@
       "cssClass": "cal-amber"
     },
     {
-      "startMs": 1797076800000,
-      "allDay": false,
-      "title": "Run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797152400000,
-      "allDay": false,
-      "title": "Long run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797163200000,
-      "allDay": false,
-      "title": "Long Run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797190200000,
+      "startMs": 1797193800000,
       "allDay": false,
       "title": "New Zealand time",
       "owner": "Alex",
       "cssClass": "cal-alex"
     },
     {
-      "startMs": 1797206400000,
-      "allDay": true,
-      "title": "1Rebel",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797271200000,
+      "startMs": 1797364800000,
       "allDay": false,
-      "title": "Netball",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
+      "title": "Joanne McNally: Pinotphile",
+      "owner": "Amber",
+      "cssClass": "cal-amber"
     },
     {
-      "startMs": 1797289200000,
-      "allDay": true,
-      "title": "Order Gousto",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797336000000,
+      "startMs": 1797444000000,
       "allDay": false,
-      "title": "Run",
+      "title": "Amber nails",
+      "owner": "Amber",
+      "cssClass": "cal-amber"
+    },
+    {
+      "startMs": 1797532200000,
+      "allDay": false,
+      "title": "Christmas Cocktails",
       "owner": "Alex",
       "cssClass": "cal-alex"
     },
     {
-      "startMs": 1797361200000,
+      "startMs": 1797588000000,
       "allDay": false,
-      "title": "Easy run",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
+      "title": "Amber rheumatoid appointment",
+      "owner": "Amber",
+      "cssClass": "cal-amber"
     }
   ]
 }
