@@ -11,6 +11,8 @@ permissions:
 jobs:
   build-calendar:
     runs-on: ubuntu-latest
+    env:
+      TZ: Europe/London
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -55,15 +57,52 @@ jobs:
             return str.replace(/\\n/gi, " ").replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\\\/g, "\\").trim();
           }
 
-          function parseDate(raw) {
-            const clean = raw.replace(/^.*:/, "").trim();
-            const m = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+          // Converts a London local wall-clock date/time into true UTC epoch ms
+          function londonWallTimeToMs(y, mo, d, h, mi, s) {
+            const guessUtc = Date.UTC(y, mo, d, h, mi, s);
+            const fmt = new Intl.DateTimeFormat("en-GB", {
+              timeZone: "Europe/London",
+              year: "numeric", month: "2-digit", day: "2-digit",
+              hour: "2-digit", minute: "2-digit", second: "2-digit",
+              hour12: false
+            });
+            const parts = fmt.formatToParts(new Date(guessUtc));
+            const map = {};
+            for (const p of parts) {
+              if (p.type !== "literal") map[p.type] = parseInt(p.value, 10);
+            }
+            const hr = map.hour === 24 ? 0 : map.hour;
+            const shownAsUtc = Date.UTC(map.year, map.month - 1, map.day, hr, map.minute, map.second);
+            const offsetMs = shownAsUtc - guessUtc;
+            return guessUtc - offsetMs;
+          }
+
+          function parseDate(rawLine) {
+            const colonIdx = rawLine.indexOf(":");
+            if (colonIdx === -1) return null;
+            const propPart = rawLine.slice(0, colonIdx);
+            const valPart = rawLine.slice(colonIdx + 1).trim();
+            const m = valPart.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
             if (!m) return null;
-            const y = +m[1], mo = +m[2] - 1, d = +m[3];
-            const h = m[4] ? +m[4] : 0, mi = m[5] ? +m[5] : 0, s = m[6] ? +m[6] : 0;
+
+            const y = parseInt(m[1], 10);
+            const mo = parseInt(m[2], 10) - 1;
+            const d = parseInt(m[3], 10);
+            const h = m[4] ? parseInt(m[4], 10) : 0;
+            const mi = m[5] ? parseInt(m[5], 10) : 0;
+            const s = m[6] ? parseInt(m[6], 10) : 0;
             const allDay = !m[4];
-            const dt = m[7] ? new Date(Date.UTC(y, mo, d, h, mi, s)) : new Date(y, mo, d, h, mi, s);
-            return { date: dt, allDay };
+            const isUtc = !!m[7];
+
+            let ms;
+            if (isUtc) {
+              ms = Date.UTC(y, mo, d, h, mi, s);
+            } else {
+              // All-day floating dates and Europe/London events use London local calendar/clock time
+              ms = londonWallTimeToMs(y, mo, d, h, mi, s);
+            }
+
+            return { ms, allDay };
           }
 
           function parseEvents(ics, owner, cssClass, startMs, endMs) {
@@ -87,7 +126,7 @@ jobs:
               if (rrule.indexOf("FREQ=DAILY") !== -1) step = 86400000;
               else if (rrule.indexOf("FREQ=WEEKLY") !== -1) step = 7 * 86400000;
 
-              const base = pStart.date.getTime();
+              const base = pStart.ms;
               if (!step) {
                 if (base >= startMs && base <= endMs) {
                   out.push({ startMs: base, allDay: pStart.allDay, title: summary, owner, cssClass });
