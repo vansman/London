@@ -1,0 +1,246 @@
+// 5. DIRECT ICLOUD ICS PARSER & MERGED AGENDA (Alex + Amber)
+    var ICLOUD_FEEDS = [
+      {
+        owner: 'Alex',
+        cssClass: 'cal-alex',
+        url: 'https://p132-caldav.icloud.com/published/2/MjAxODUxNDIyMjAxODUxNBfsNzXO2lZAnAqBDPwf6-i9dYhSAtnm_mWbIMFvfLQi'
+      },
+      {
+        owner: 'Amber',
+        cssClass: 'cal-amber',
+        url: 'https://p126-caldav.icloud.com/published/2/MTE3OTI2NjgyOTExNzkyNjqbvy4O7iDXceKiAmhUQDxNg7xQlaGlg_NAvAVN7m5N'
+      }
+    ];
+
+    function setAgendaMessage(msg) {
+      document.getElementById('agenda-list').innerHTML = '<div class="cal-msg">' + msg + '</div>';
+    }
+
+    function unfoldIcsText(raw) {
+      return raw.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').replace(/\r/g, '');
+    }
+
+    function decodeIcsText(val) {
+      return val
+        .replace(/\\n/gi, ' ')
+        .replace(/\\,/g, ',')
+        .replace(/\\;/g, ';')
+        .replace(/\\\\/g, '\\')
+        .trim();
+    }
+
+    function parseIcsDate(rawVal) {
+      var clean = rawVal.replace(/^.*:/, '').trim();
+      var m = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+      if (!m) return null;
+
+      var year = parseInt(m[1], 10);
+      var month = parseInt(m[2], 10) - 1;
+      var day = parseInt(m[3], 10);
+      var hour = m[4] ? parseInt(m[4], 10) : 0;
+      var min = m[5] ? parseInt(m[5], 10) : 0;
+      var sec = m[6] ? parseInt(m[6], 10) : 0;
+      var isAllDay = !m[4];
+      var isUtc = !!m[7];
+
+      var dt = isUtc
+        ? new Date(Date.UTC(year, month, day, hour, min, sec))
+        : new Date(year, month, day, hour, min, sec);
+
+      return { date: dt, allDay: isAllDay };
+    }
+
+    function parseUntilMs(rrule) {
+      var match = rrule.match(/UNTIL=([0-9T]+Z?)/);
+      if (!match) return null;
+      var parsed = parseIcsDate(match[1]);
+      return parsed ? parsed.date.getTime() : null;
+    }
+
+    function extractEventsFromIcs(icsText, owner, cssClass, windowStart, windowEnd) {
+      var events = [];
+      if (!icsText || icsText.indexOf('BEGIN:VCALENDAR') === -1) return events;
+
+      var unfolded = unfoldIcsText(icsText);
+      var blocks = unfolded.split('BEGIN:VEVENT');
+
+      for (var i = 1; i < blocks.length; i++) {
+        var block = blocks[i].split('END:VEVENT')[0];
+        var lines = block.split('\n');
+        var summary = '';
+        var dtStartLine = '';
+        var dtEndLine = '';
+        var rrule = '';
+
+        for (var j = 0; j < lines.length; j++) {
+          var line = lines[j];
+          if (line.indexOf('SUMMARY') === 0) {
+            summary = decodeIcsText(line.replace(/^SUMMARY[^:]*:/, ''));
+          } else if (line.indexOf('DTSTART') === 0) {
+            dtStartLine = line;
+          } else if (line.indexOf('DTEND') === 0) {
+            dtEndLine = line;
+          } else if (line.indexOf('RRULE:') === 0) {
+            rrule = line.replace('RRULE:', '').trim();
+          }
+        }
+
+        if (!summary || !dtStartLine) continue;
+        var parsedStart = parseIcsDate(dtStartLine);
+        if (!parsedStart) continue;
+
+        var parsedEnd = dtEndLine ? parseIcsDate(dtEndLine) : null;
+        var durationMs = parsedEnd ? Math.max(0, parsedEnd.date.getTime() - parsedStart.date.getTime()) : 3600000;
+        var baseTime = parsedStart.date.getTime();
+        var untilMs = parseUntilMs(rrule);
+
+        var stepMs = null;
+        if (rrule.indexOf('FREQ=DAILY') !== -1) stepMs = 86400000;
+        else if (rrule.indexOf('FREQ=WEEKLY') !== -1) stepMs = 7 * 86400000;
+
+        if (!stepMs) {
+          var occEnd = baseTime + durationMs;
+          if (occEnd >= windowStart.getTime() && baseTime <= windowEnd.getTime()) {
+            events.push({
+              start: parsedStart.date,
+              allDay: parsedStart.allDay,
+              title: summary,
+              owner: owner,
+              cssClass: cssClass
+            });
+          }
+        } else {
+          var curTime = baseTime;
+          var guard = 0;
+          while (curTime <= windowEnd.getTime() && guard < 500) {
+            if (untilMs && curTime > untilMs) break;
+            var curEnd = curTime + durationMs;
+            if (curEnd >= windowStart.getTime() && curTime >= windowStart.getTime() - 86400000) {
+              events.push({
+                start: new Date(curTime),
+                allDay: parsedStart.allDay,
+                title: summary,
+                owner: owner,
+                cssClass: cssClass
+              });
+            }
+            curTime += stepMs;
+            guard++;
+          }
+        }
+      }
+      return events;
+    }
+
+    function formatTimeShort(d) {
+      var h = d.getHours();
+      var m = d.getMinutes();
+      h = h < 10 ? '0' + h : h;
+      m = m < 10 ? '0' + m : m;
+      return h + ':' + m;
+    }
+
+    function formatDayHeading(d) {
+      var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
+    }
+
+    function renderMergedSchedule(allEvents, errors) {
+      var container = document.getElementById('agenda-list');
+      var errNote = errors.length ? '<div class="cal-msg" style="color:#ffd24d;">Note: ' + errors.join(' | ') + '</div>' : '';
+
+      if (!allEvents.length) {
+        container.innerHTML = errNote + '<div class="cal-msg">No upcoming events in the next 14 days.</div>';
+        return;
+      }
+
+      allEvents.sort(function(a, b) { return a.start.getTime() - b.start.getTime(); });
+
+      var html = errNote;
+      var lastDayKey = '';
+      var maxItems = Math.min(allEvents.length, 25);
+
+      for (var i = 0; i < maxItems; i++) {
+        var ev = allEvents[i];
+        var dayKey = ev.start.getFullYear() + '-' + ev.start.getMonth() + '-' + ev.start.getDate();
+        if (dayKey !== lastDayKey) {
+          html += '<div class="cal-day-hdr">' + formatDayHeading(ev.start) + '</div>';
+          lastDayKey = dayKey;
+        }
+
+        var timeLabel = ev.allDay ? 'All day' : formatTimeShort(ev.start);
+        html += '<div class="cal-item ' + ev.cssClass + '">' +
+                  '<span class="cal-time">' + timeLabel + '</span>' +
+                  '<span class="cal-title">' + ev.title + '</span>' +
+                  '<span class="cal-who">' + ev.owner + '</span>' +
+                '</div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    function fetchSingleFeedWithFallback(feed, onDone) {
+      var proxies = [
+        'https://api.allorigins.win/raw?url=' + encodeURIComponent(feed.url),
+        'https://corsproxy.io/?' + encodeURIComponent(feed.url)
+      ];
+
+      function tryProxy(idx) {
+        if (idx >= proxies.length) {
+          onDone([], feed.owner + ' feed unreachable on iOS 10');
+          return;
+        }
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', proxies[idx], true);
+        xhr.timeout = 8000;
+
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (xhr.status === 200 && xhr.responseText && xhr.responseText.indexOf('BEGIN:VCALENDAR') !== -1) {
+              var now = new Date();
+              var windowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+              var windowEnd = new Date(windowStart.getTime() + 14 * 86400000);
+              var parsed = extractEventsFromIcs(xhr.responseText, feed.owner, feed.cssClass, windowStart, windowEnd);
+              onDone(parsed, null);
+            } else {
+              tryProxy(idx + 1);
+            }
+          }
+        };
+
+        xhr.ontimeout = function() {
+          tryProxy(idx + 1);
+        };
+
+        xhr.onerror = function() {
+          tryProxy(idx + 1);
+        };
+
+        xhr.send();
+      }
+
+      tryProxy(0);
+    }
+
+    function fetchCalendars() {
+      setAgendaMessage('Loading iCloud calendars...');
+      var collected = [];
+      var errors = [];
+      var completed = 0;
+
+      for (var i = 0; i < ICLOUD_FEEDS.length; i++) {
+        fetchSingleFeedWithFallback(ICLOUD_FEEDS[i], function(parsedEvents, errMsg) {
+          completed++;
+          for (var k = 0; k < parsedEvents.length; k++) {
+            collected.push(parsedEvents[k]);
+          }
+          if (errMsg) errors.push(errMsg);
+          if (completed === ICLOUD_FEEDS.length) {
+            renderMergedSchedule(collected, errors);
+          }
+        });
+      }
+    }
+        
