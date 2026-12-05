@@ -192,13 +192,63 @@
     .line-status { font-weight: 600; text-align: right; }
     .status-warn { background: #ffd24d; color: #111; padding: 2px 6px; border-radius: 4px; }
 
-    /* Calendar */
-    iframe {
-      width: 100%;
-      height: calc(100% - 24px);
-      border: none;
-      border-radius: 8px;
-      background: #fff;
+    /* Merged iCloud Schedule */
+    #agenda-list {
+      height: calc(100% - 26px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+    .cal-day-hdr {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4da6ff;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 10px 0 5px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #262a34;
+    }
+    .cal-day-hdr:first-child { margin-top: 2px; }
+    .cal-item {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 7px 9px;
+      margin-bottom: 5px;
+      border-radius: 7px;
+      background: #232730;
+      border-left: 4px solid #4da6ff;
+    }
+    .cal-item.cal-alex { border-left-color: #3897f0; }
+    .cal-item.cal-amber { border-left-color: #d977d9; }
+    .cal-time {
+      width: 82px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd24d;
+      flex-shrink: 0;
+    }
+    .cal-title {
+      -webkit-flex: 1;
+      flex: 1;
+      font-size: 14px;
+      color: #f0f2f5;
+      margin: 0 8px;
+    }
+    .cal-who {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #2e3442;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .cal-msg {
+      color: #8e96a4;
+      font-size: 13px;
+      padding: 8px 0;
     }
   </style>
 </head>
@@ -239,11 +289,11 @@
       </div>
     </div>
 
-    <!-- RIGHT COLUMN: Merged Calendars -->
+    <!-- RIGHT COLUMN: Merged iCloud Calendars -->
     <div class="col-right">
       <div class="card flex-grow">
-        <h2>Schedule</h2>
-        <iframe src="https://calendar.google.com/calendar/embed?mode=AGENDA&height=600&wkst=1&ctz=Europe%2FLondon&showPrint=0&src=YnZuaWkyMWZ2ZzA1dDhyZml2MGcxZjg3NW5vM3E3cTZAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=NDBxMWNiNmt0M2t1dWllOTZocTVsbGk4bXBhdG80YzRAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&src=ZW4tZ2IudWsjaG9saWRheUBncm91cC52LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23f4511e&color=%23e07bd4&color=%230b8043"></iframe>
+        <h2>Schedule (Alex &amp; Amber)</h2>
+        <div id="agenda-list"><div class="cal-msg">Loading iCloud calendars...</div></div>
       </div>
     </div>
   </div>
@@ -265,7 +315,6 @@
 
     // SVG WEATHER ICON HELPER (WMO Codes)
     function getWeatherSvg(code) {
-      // Clear Sun (0)
       if (code === 0) {
         return '<svg viewBox="0 0 48 48" width="42" height="42">' +
                  '<circle cx="24" cy="24" r="10" fill="#ffd24d"/>' +
@@ -277,14 +326,12 @@
                  '</g>' +
                '</svg>';
       }
-      // Partly Cloudy (1, 2)
       if (code === 1 || code === 2) {
         return '<svg viewBox="0 0 48 48" width="42" height="42">' +
                  '<circle cx="18" cy="18" r="8" fill="#ffd24d"/>' +
                  '<path d="M16 36h18a8 8 0 0 0 1-15.9A10 10 0 0 0 16 22a7 7 0 0 0 0 14z" fill="#cbd5e1"/>' +
                '</svg>';
       }
-      // Fog (45, 48)
       if (code === 45 || code === 48) {
         return '<svg viewBox="0 0 48 48" width="42" height="42">' +
                  '<path d="M12 26h24a7 7 0 0 0 1-13.9A9 9 0 0 0 19 14a6 6 0 0 0-7 12z" fill="#94a3b8"/>' +
@@ -293,7 +340,6 @@
                  '</g>' +
                '</svg>';
       }
-      // Rain / Drizzle / Showers (51-67, 80-82)
       if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
         return '<svg viewBox="0 0 48 48" width="42" height="42">' +
                  '<path d="M12 28h24a7 7 0 0 0 1-13.9A9 9 0 0 0 19 16a6 6 0 0 0-7 12z" fill="#94a3b8"/>' +
@@ -302,7 +348,6 @@
                  '</g>' +
                '</svg>';
       }
-      // Snow (71-77, 85-86)
       if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
         return '<svg viewBox="0 0 48 48" width="42" height="42">' +
                  '<path d="M12 28h24a7 7 0 0 0 1-13.9A9 9 0 0 0 19 16a6 6 0 0 0-7 12z" fill="#cbd5e1"/>' +
@@ -311,14 +356,12 @@
                  '</g>' +
                '</svg>';
       }
-      // Thunderstorm (95-99)
       if (code >= 95) {
         return '<svg viewBox="0 0 48 48" width="42" height="42">' +
                  '<path d="M12 27h24a7 7 0 0 0 1-13.9A9 9 0 0 0 19 15a6 6 0 0 0-7 12z" fill="#64748b"/>' +
                  '<polygon points="25,27 19,36 24,36 22,44 30,34 25,34" fill="#ffd24d"/>' +
                '</svg>';
       }
-      // Default Overcast Cloud (3)
       return '<svg viewBox="0 0 48 48" width="42" height="42">' +
                '<path d="M12 33h24a8 8 0 0 0 1-15.9A10 10 0 0 0 18 19a7 7 0 0 0-6 14z" fill="#94a3b8"/>' +
              '</svg>';
@@ -350,19 +393,16 @@
             95: 'Thunderstorm', 96: 'Thunderstorm & hail', 99: 'Heavy thunderstorm'
           };
 
-          // Day's Overall Weather Icon + High/Low
           var dayCode = daily.weather_code[0];
           var maxT = Math.round(daily.temperature_2m_max[0]);
           var minT = Math.round(daily.temperature_2m_min[0]);
           document.getElementById('day-icon').innerHTML = getWeatherSvg(dayCode);
           document.getElementById('day-hl').innerHTML = 'H:' + maxT + '° L:' + minT + '°';
 
-          // Current Conditions
           document.getElementById('temp').innerHTML = Math.round(cur.temperature_2m) + '°C';
           document.getElementById('w-desc').innerHTML = codes[cur.weather_code] || 'London';
           document.getElementById('w-meta').innerHTML = 'Feels ' + Math.round(cur.apparent_temperature) + '° • Wind ' + Math.round(cur.wind_speed_10m) + ' mph';
 
-          // Current Rain Indicator
           var rainBadge = document.getElementById('rain-now-badge');
           var isRainingCode = (cur.weather_code >= 51 && cur.weather_code <= 67) || (cur.weather_code >= 80 && cur.weather_code <= 99);
           var currentPrecip = cur.precipitation || 0;
@@ -375,7 +415,6 @@
             rainBadge.innerHTML = 'Dry right now (0.0 mm)';
           }
 
-          // Hourly Rain Forecast (Next 12 Hours)
           var hourly = data.hourly;
           var now = new Date();
           var currentHour = now.getHours();
@@ -501,15 +540,206 @@
       xhr.send();
     }
 
+    // 5. DIRECT ICLOUD ICS PARSER & MERGED AGENDA (Alex + Amber)
+    var ICLOUD_FEEDS = [
+      {
+        owner: 'Alex',
+        cssClass: 'cal-alex',
+        url: 'https://p132-caldav.icloud.com/published/2/MjAxODUxNDIyMjAxODUxNBfsNzXO2lZAnAqBDPwf6-i9dYhSAtnm_mWbIMFvfLQi'
+      },
+      {
+        owner: 'Amber',
+        cssClass: 'cal-amber',
+        url: 'https://p126-caldav.icloud.com/published/2/MTE3OTI2NjgyOTExNzkyNjqbvy4O7iDXceKiAmhUQDxNg7xQlaGlg_NAvAVN7m5N'
+      }
+    ];
+
+    function unfoldIcsText(raw) {
+      return raw.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').replace(/\r/g, '');
+    }
+
+    function decodeIcsText(val) {
+      return val
+        .replace(/\\n/gi, ' ')
+        .replace(/\\,/g, ',')
+        .replace(/\\;/g, ';')
+        .replace(/\\\\/g, '\\')
+        .trim();
+    }
+
+    function parseIcsDate(rawVal) {
+      var clean = rawVal.replace(/^.*:/, '').trim();
+      var m = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+      if (!m) return null;
+
+      var year = parseInt(m[1], 10);
+      var month = parseInt(m[2], 10) - 1;
+      var day = parseInt(m[3], 10);
+      var hour = m[4] ? parseInt(m[4], 10) : 0;
+      var min = m[5] ? parseInt(m[5], 10) : 0;
+      var sec = m[6] ? parseInt(m[6], 10) : 0;
+      var isAllDay = !m[4];
+      var isUtc = !!m[7];
+
+      var dt = isUtc
+        ? new Date(Date.UTC(year, month, day, hour, min, sec))
+        : new Date(year, month, day, hour, min, sec);
+
+      return { date: dt, allDay: isAllDay };
+    }
+
+    function extractEventsFromIcs(icsText, owner, cssClass, windowStart, windowEnd) {
+      var events = [];
+      var unfolded = unfoldIcsText(icsText);
+      var blocks = unfolded.split('BEGIN:VEVENT');
+
+      for (var i = 1; i < blocks.length; i++) {
+        var block = blocks[i].split('END:VEVENT')[0];
+        var lines = block.split('\n');
+        var summary = '';
+        var dtStartLine = '';
+        var rrule = '';
+
+        for (var j = 0; j < lines.length; j++) {
+          var line = lines[j];
+          if (line.indexOf('SUMMARY') === 0) {
+            summary = decodeIcsText(line.replace(/^SUMMARY[^:]*:/, ''));
+          } else if (line.indexOf('DTSTART') === 0) {
+            dtStartLine = line;
+          } else if (line.indexOf('RRULE:') === 0) {
+            rrule = line.replace('RRULE:', '').trim();
+          }
+        }
+
+        if (!summary || !dtStartLine) continue;
+        var parsedStart = parseIcsDate(dtStartLine);
+        if (!parsedStart) continue;
+
+        var baseTime = parsedStart.date.getTime();
+        var stepMs = null;
+        if (rrule.indexOf('FREQ=DAILY') !== -1) stepMs = 86400000;
+        else if (rrule.indexOf('FREQ=WEEKLY') !== -1) stepMs = 7 * 86400000;
+
+        if (!stepMs) {
+          if (baseTime >= windowStart.getTime() && baseTime <= windowEnd.getTime()) {
+            events.push({
+              start: parsedStart.date,
+              allDay: parsedStart.allDay,
+              title: summary,
+              owner: owner,
+              cssClass: cssClass
+            });
+          }
+        } else {
+          var curTime = baseTime;
+          var guard = 0;
+          while (curTime <= windowEnd.getTime() && guard < 400) {
+            if (curTime >= windowStart.getTime()) {
+              events.push({
+                start: new Date(curTime),
+                allDay: parsedStart.allDay,
+                title: summary,
+                owner: owner,
+                cssClass: cssClass
+              });
+            }
+            curTime += stepMs;
+            guard++;
+          }
+        }
+      }
+      return events;
+    }
+
+    function formatTimeShort(d) {
+      var h = d.getHours();
+      var m = d.getMinutes();
+      h = h < 10 ? '0' + h : h;
+      m = m < 10 ? '0' + m : m;
+      return h + ':' + m;
+    }
+
+    function formatDayHeading(d) {
+      var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
+    }
+
+    function renderMergedSchedule(allEvents) {
+      var container = document.getElementById('agenda-list');
+      if (!allEvents.length) {
+        container.innerHTML = '<div class="cal-msg">No upcoming events in the next 14 days.</div>';
+        return;
+      }
+
+      allEvents.sort(function(a, b) { return a.start.getTime() - b.start.getTime(); });
+
+      var html = '';
+      var lastDayKey = '';
+      var maxItems = Math.min(allEvents.length, 25);
+
+      for (var i = 0; i < maxItems; i++) {
+        var ev = allEvents[i];
+        var dayKey = ev.start.getFullYear() + '-' + ev.start.getMonth() + '-' + ev.start.getDate();
+        if (dayKey !== lastDayKey) {
+          html += '<div class="cal-day-hdr">' + formatDayHeading(ev.start) + '</div>';
+          lastDayKey = dayKey;
+        }
+
+        var timeLabel = ev.allDay ? 'All day' : formatTimeShort(ev.start);
+        html += '<div class="cal-item ' + ev.cssClass + '">' +
+                  '<span class="cal-time">' + timeLabel + '</span>' +
+                  '<span class="cal-title">' + ev.title + '</span>' +
+                  '<span class="cal-who">' + ev.owner + '</span>' +
+                '</div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    function fetchCalendars() {
+      var now = new Date();
+      var windowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      var windowEnd = new Date(windowStart.getTime() + 14 * 86400000);
+
+      var collected = [];
+      var completed = 0;
+
+      for (var i = 0; i < ICLOUD_FEEDS.length; i++) {
+        (function(feed) {
+          var proxiedUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(feed.url);
+          var xhr = new XMLHttpRequest();
+          xhr.open('GET', proxiedUrl, true);
+          xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4) {
+              completed++;
+              if (xhr.status === 200 && xhr.responseText) {
+                var parsed = extractEventsFromIcs(xhr.responseText, feed.owner, feed.cssClass, windowStart, windowEnd);
+                for (var k = 0; k < parsed.length; k++) {
+                  collected.push(parsed[k]);
+                }
+              }
+              if (completed === ICLOUD_FEEDS.length) {
+                renderMergedSchedule(collected);
+              }
+            }
+          };
+          xhr.send();
+        })(ICLOUD_FEEDS[i]);
+      }
+    }
+
     updateClock();
     fetchWeather();
     fetchBuses();
     fetchTube();
+    fetchCalendars();
 
     setInterval(updateClock, 10000);
     setInterval(fetchBuses, 30000);
     setInterval(fetchTube, 60000);
     setInterval(fetchWeather, 600000);
+    setInterval(fetchCalendars, 900000);
   </script>
 </body>
 </html>
