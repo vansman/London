@@ -57,7 +57,6 @@ jobs:
             return str.replace(/\\n/gi, " ").replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\\\/g, "\\").trim();
           }
 
-          // Converts a London local wall-clock date/time into true UTC epoch ms
           function londonWallTimeToMs(y, mo, d, h, mi, s) {
             const guessUtc = Date.UTC(y, mo, d, h, mi, s);
             const fmt = new Intl.DateTimeFormat("en-GB", {
@@ -80,7 +79,6 @@ jobs:
           function parseDate(rawLine) {
             const colonIdx = rawLine.indexOf(":");
             if (colonIdx === -1) return null;
-            const propPart = rawLine.slice(0, colonIdx);
             const valPart = rawLine.slice(colonIdx + 1).trim();
             const m = valPart.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
             if (!m) return null;
@@ -94,15 +92,51 @@ jobs:
             const allDay = !m[4];
             const isUtc = !!m[7];
 
-            let ms;
-            if (isUtc) {
-              ms = Date.UTC(y, mo, d, h, mi, s);
-            } else {
-              // All-day floating dates and Europe/London events use London local calendar/clock time
-              ms = londonWallTimeToMs(y, mo, d, h, mi, s);
-            }
+            const ms = isUtc
+              ? Date.UTC(y, mo, d, h, mi, s)
+              : londonWallTimeToMs(y, mo, d, h, mi, s);
 
-            return { ms, allDay };
+            return { ms, allDay, y, mo, d, h, mi, s, isUtc };
+          }
+
+          function parseUntilMs(rrule) {
+            const match = rrule.match(/UNTIL=([0-9T]+Z?)/);
+            if (!match) return null;
+            const parsed = parseDate("DTSTART:" + match[1]);
+            return parsed ? parsed.ms : null;
+          }
+
+          function parseCount(rrule) {
+            const match = rrule.match(/COUNT=(\d+)/);
+            return match ? parseInt(match[1], 10) : null;
+          }
+
+          function advanceOccurrence(orig, stepIndex, freq) {
+            if (freq === "DAILY") {
+              const ms = orig.isUtc
+                ? Date.UTC(orig.y, orig.mo, orig.d + stepIndex, orig.h, orig.mi, orig.s)
+                : londonWallTimeToMs(orig.y, orig.mo, orig.d + stepIndex, orig.h, orig.mi, orig.s);
+              return ms;
+            }
+            if (freq === "WEEKLY") {
+              const ms = orig.isUtc
+                ? Date.UTC(orig.y, orig.mo, orig.d + stepIndex * 7, orig.h, orig.mi, orig.s)
+                : londonWallTimeToMs(orig.y, orig.mo, orig.d + stepIndex * 7, orig.h, orig.mi, orig.s);
+              return ms;
+            }
+            if (freq === "MONTHLY") {
+              const ms = orig.isUtc
+                ? Date.UTC(orig.y, orig.mo + stepIndex, orig.d, orig.h, orig.mi, orig.s)
+                : londonWallTimeToMs(orig.y, orig.mo + stepIndex, orig.d, orig.h, orig.mi, orig.s);
+              return ms;
+            }
+            if (freq === "YEARLY") {
+              const ms = orig.isUtc
+                ? Date.UTC(orig.y + stepIndex, orig.mo, orig.d, orig.h, orig.mi, orig.s)
+                : londonWallTimeToMs(orig.y + stepIndex, orig.mo, orig.d, orig.h, orig.mi, orig.s);
+              return ms;
+            }
+            return null;
           }
 
           function parseEvents(ics, owner, cssClass, startMs, endMs) {
@@ -122,22 +156,32 @@ jobs:
               const pStart = parseDate(dtStart);
               if (!pStart) continue;
 
-              let step = null;
-              if (rrule.indexOf("FREQ=DAILY") !== -1) step = 86400000;
-              else if (rrule.indexOf("FREQ=WEEKLY") !== -1) step = 7 * 86400000;
+              let freq = null;
+              if (rrule.indexOf("FREQ=DAILY") !== -1) freq = "DAILY";
+              else if (rrule.indexOf("FREQ=WEEKLY") !== -1) freq = "WEEKLY";
+              else if (rrule.indexOf("FREQ=MONTHLY") !== -1) freq = "MONTHLY";
+              else if (rrule.indexOf("FREQ=YEARLY") !== -1) freq = "YEARLY";
 
-              const base = pStart.ms;
-              if (!step) {
-                if (base >= startMs && base <= endMs) {
-                  out.push({ startMs: base, allDay: pStart.allDay, title: summary, owner, cssClass });
+              const untilMs = parseUntilMs(rrule);
+              const maxCount = parseCount(rrule);
+
+              if (!freq) {
+                if (pStart.ms >= startMs && pStart.ms <= endMs) {
+                  out.push({ startMs: pStart.ms, allDay: pStart.allDay, title: summary, owner, cssClass });
                 }
               } else {
-                let cur = base, guard = 0;
-                while (cur <= endMs && guard < 500) {
-                  if (cur >= startMs) {
-                    out.push({ startMs: cur, allDay: pStart.allDay, title: summary, owner, cssClass });
+                let idx = 0;
+                let guard = 0;
+                while (guard < 2000) {
+                  if (maxCount !== null && idx >= maxCount) break;
+                  const occMs = advanceOccurrence(pStart, idx, freq);
+                  if (occMs === null) break;
+                  if (untilMs !== null && occMs > untilMs) break;
+                  if (occMs > endMs) break;
+                  if (occMs >= startMs && occMs <= endMs) {
+                    out.push({ startMs: occMs, allDay: pStart.allDay, title: summary, owner, cssClass });
                   }
-                  cur += step;
+                  idx++;
                   guard++;
                 }
               }
