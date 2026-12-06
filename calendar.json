@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-06T08:55:07.730Z",
+  "updatedAt": "2026-12-06T17:44:32.563Z",
   "events": [
     {
       "startMs": 1796589000000,
       "allDay": false,
       "title": "New Zealand time",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1796688000000,
+      "allDay": true,
+      "title": "IKEA delivery",
       "owner": "Alex",
       "cssClass": "cal-alex"
     },
@@ -70,6 +77,13 @@
       "title": "Amber rheumatoid appointment",
       "owner": "Amber",
       "cssClass": "cal-amber"
+    },
+    {
+      "startMs": 1797638400000,
+      "allDay": true,
+      "title": "Final goodbye?",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
     },
     {
       "startMs": 1797724800000,
