@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-05T22:20:50.648Z",
+  "updatedAt": "2026-12-06T01:00:29.920Z",
   "events": [
-    {
-      "startMs": 1796464800000,
-      "allDay": false,
-      "title": "Amber facial appointment",
-      "owner": "Amber",
-      "cssClass": "cal-amber"
-    },
     {
       "startMs": 1796589000000,
       "allDay": false,
@@ -77,6 +70,13 @@
       "title": "Amber rheumatoid appointment",
       "owner": "Amber",
       "cssClass": "cal-amber"
+    },
+    {
+      "startMs": 1797724800000,
+      "allDay": true,
+      "title": "Amber <3",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
     }
   ]
 }
