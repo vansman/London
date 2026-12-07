@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-06T23:39:56.569Z",
+  "updatedAt": "2026-12-07T04:40:58.551Z",
   "events": [
-    {
-      "startMs": 1796589000000,
-      "allDay": false,
-      "title": "New Zealand time",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1796688000000,
       "allDay": true,
@@ -89,6 +82,20 @@
       "startMs": 1797724800000,
       "allDay": true,
       "title": "Amber <3",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1797798600000,
+      "allDay": false,
+      "title": "New Zealand time",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1797811200000,
+      "allDay": true,
+      "title": "Bow underpass closed",
       "owner": "Alex",
       "cssClass": "cal-alex"
     }
