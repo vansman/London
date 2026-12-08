@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-07T16:24:45.544Z",
+  "updatedAt": "2026-12-08T05:20:49.421Z",
   "events": [
     {
       "startMs": 1796688000000,
       "allDay": true,
       "title": "IKEA delivery",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1796860800000,
+      "allDay": true,
+      "title": "Cleaner here",
       "owner": "Alex",
       "cssClass": "cal-alex"
     },
@@ -96,6 +103,13 @@
       "startMs": 1797811200000,
       "allDay": true,
       "title": "Bow underpass closed",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1797897600000,
+      "allDay": true,
+      "title": "Cleaner here",
       "owner": "Alex",
       "cssClass": "cal-alex"
     }
