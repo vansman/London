@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-08T17:03:57.413Z",
+  "updatedAt": "2026-12-09T02:40:33.927Z",
   "events": [
-    {
-      "startMs": 1796688000000,
-      "allDay": true,
-      "title": "IKEA delivery",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1796860800000,
       "allDay": true,
