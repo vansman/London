@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-10T22:26:03.661Z",
+  "updatedAt": "2026-12-11T11:45:08.153Z",
   "events": [
-    {
-      "startMs": 1796860800000,
-      "allDay": true,
-      "title": "Cleaner here",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1796927400000,
-      "allDay": false,
-      "title": "Amber nails 💅",
-      "owner": "Amber",
-      "cssClass": "cal-amber"
-    },
     {
       "startMs": 1796947200000,
       "allDay": true,
@@ -23,7 +9,7 @@
       "cssClass": "cal-alex"
     },
     {
-      "startMs": 1797019200000,
+      "startMs": 1797012000000,
       "allDay": false,
       "title": "Drinks at Roisin’s",
       "owner": "Alex",
@@ -42,6 +28,13 @@
       "title": "Amber haircut",
       "owner": "Amber",
       "cssClass": "cal-amber"
+    },
+    {
+      "startMs": 1797120000000,
+      "allDay": true,
+      "title": "Build shed",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
     },
     {
       "startMs": 1797193800000,
@@ -103,6 +96,13 @@
       "startMs": 1797897600000,
       "allDay": true,
       "title": "Cleaner here",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1798156800000,
+      "allDay": true,
+      "title": "Christmas Day",
       "owner": "Alex",
       "cssClass": "cal-alex"
     }
