@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-11T11:45:08.153Z",
+  "updatedAt": "2026-12-12T04:35:23.867Z",
   "events": [
-    {
-      "startMs": 1796947200000,
-      "allDay": true,
-      "title": "Garden shed",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797012000000,
-      "allDay": false,
-      "title": "Drinks at Roisin’s",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1797033600000,
       "allDay": true,
@@ -44,11 +30,25 @@
       "cssClass": "cal-alex"
     },
     {
+      "startMs": 1797271200000,
+      "allDay": false,
+      "title": "LP Xmas drinks",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
       "startMs": 1797364800000,
       "allDay": false,
       "title": "Joanne McNally: Pinotphile",
       "owner": "Amber",
       "cssClass": "cal-amber"
+    },
+    {
+      "startMs": 1797465600000,
+      "allDay": true,
+      "title": "Tube strike",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
     },
     {
       "startMs": 1797532200000,
@@ -103,6 +103,13 @@
       "startMs": 1798156800000,
       "allDay": true,
       "title": "Christmas Day",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1798243200000,
+      "allDay": true,
+      "title": "Boxing Day",
       "owner": "Alex",
       "cssClass": "cal-alex"
     }
