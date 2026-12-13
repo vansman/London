@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-12T20:11:26.951Z",
+  "updatedAt": "2026-12-13T08:41:28.271Z",
   "events": [
-    {
-      "startMs": 1797033600000,
-      "allDay": true,
-      "title": "12 pubs",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797073200000,
-      "allDay": false,
-      "title": "Amber haircut",
-      "owner": "Amber",
-      "cssClass": "cal-amber"
-    },
     {
       "startMs": 1797120000000,
       "allDay": true,
