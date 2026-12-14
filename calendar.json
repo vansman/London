@@ -1,17 +1,10 @@
 {
-  "updatedAt": "2026-12-13T08:41:28.271Z",
+  "updatedAt": "2026-12-14T00:11:58.711Z",
   "events": [
     {
-      "startMs": 1797120000000,
+      "startMs": 1797206400000,
       "allDay": true,
-      "title": "Build shed",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797193800000,
-      "allDay": false,
-      "title": "New Zealand time",
+      "title": "New Event",
       "owner": "Alex",
       "cssClass": "cal-alex"
     },
@@ -96,6 +89,20 @@
       "startMs": 1798243200000,
       "allDay": true,
       "title": "Boxing Day",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1798403400000,
+      "allDay": false,
+      "title": "New Zealand time",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1798416000000,
+      "allDay": true,
+      "title": "James' Birthday",
       "owner": "Alex",
       "cssClass": "cal-alex"
     }
