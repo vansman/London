@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-14T14:25:03.620Z",
+  "updatedAt": "2026-12-15T11:38:08.971Z",
   "events": [
-    {
-      "startMs": 1797206400000,
-      "allDay": true,
-      "title": "New Event",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797271200000,
-      "allDay": false,
-      "title": "LP Xmas drinks",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1797364800000,
       "allDay": false,
