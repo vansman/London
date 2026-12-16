@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-15T11:38:08.971Z",
+  "updatedAt": "2026-12-16T05:15:23.566Z",
   "events": [
-    {
-      "startMs": 1797364800000,
-      "allDay": false,
-      "title": "Joanne McNally: Pinotphile",
-      "owner": "Amber",
-      "cssClass": "cal-amber"
-    },
     {
       "startMs": 1797465600000,
       "allDay": true,
