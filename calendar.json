@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-19T12:40:58.652Z",
+  "updatedAt": "2026-12-19T17:20:14.912Z",
   "events": [
-    {
-      "startMs": 1797638400000,
-      "allDay": true,
-      "title": "Final goodbye?",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1797724800000,
       "allDay": true,
