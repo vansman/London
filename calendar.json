@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-18T21:46:56.184Z",
+  "updatedAt": "2026-12-19T01:07:18.213Z",
   "events": [
-    {
-      "startMs": 1797588000000,
-      "allDay": false,
-      "title": "Amber rheumatoid appointment",
-      "owner": "Amber",
-      "cssClass": "cal-amber"
-    },
-    {
-      "startMs": 1797613200000,
-      "allDay": false,
-      "title": "Amber eyebrows",
-      "owner": "Amber",
-      "cssClass": "cal-amber"
-    },
     {
       "startMs": 1797638400000,
       "allDay": true,
