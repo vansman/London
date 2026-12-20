@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T08:24:56.641Z",
+  "updatedAt": "2026-12-20T14:45:10.616Z",
   "events": [
     {
       "startMs": 1797724800000,
@@ -26,6 +26,13 @@
       "startMs": 1797897600000,
       "allDay": true,
       "title": "Cleaner here",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1798005600000,
+      "allDay": false,
+      "title": "Clowen call",
       "owner": "Alex",
       "cssClass": "cal-alex"
     },
