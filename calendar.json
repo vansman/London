@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-20T22:28:25.724Z",
+  "updatedAt": "2026-12-21T01:31:01.545Z",
   "events": [
-    {
-      "startMs": 1797724800000,
-      "allDay": true,
-      "title": "Amber <3",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1797798600000,
-      "allDay": false,
-      "title": "New Zealand time",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1797811200000,
       "allDay": true,
@@ -70,6 +56,20 @@
       "title": "New Year's Day",
       "owner": "Alex",
       "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1799008200000,
+      "allDay": false,
+      "title": "New Zealand time",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1799020800000,
+      "allDay": true,
+      "title": "Barry’s membership restarts",
+      "owner": "Amber",
+      "cssClass": "cal-amber"
     }
   ]
 }
