@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T06:57:51.228Z",
+  "updatedAt": "2026-12-22T14:54:14.323Z",
   "events": [
     {
       "startMs": 1797897600000,
@@ -42,6 +42,13 @@
       "title": "James' Birthday",
       "owner": "Alex",
       "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1798416000000,
+      "allDay": true,
+      "title": "Caroline picking up her bike",
+      "owner": "Amber",
+      "cssClass": "cal-amber"
     },
     {
       "startMs": 1798761600000,
