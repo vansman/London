@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-22T20:44:34.668Z",
+  "updatedAt": "2026-12-23T00:48:55.929Z",
   "events": [
-    {
-      "startMs": 1797897600000,
-      "allDay": true,
-      "title": "Cleaner here",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1798005600000,
       "allDay": false,
