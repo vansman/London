@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-23T20:30:01.361Z",
+  "updatedAt": "2026-12-24T00:44:47.321Z",
   "events": [
-    {
-      "startMs": 1798005600000,
-      "allDay": false,
-      "title": "Clowen call",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1798156800000,
       "allDay": true,
