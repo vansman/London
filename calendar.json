@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-25T20:27:59.560Z",
+  "updatedAt": "2026-12-26T00:29:46.883Z",
   "events": [
-    {
-      "startMs": 1798156800000,
-      "allDay": true,
-      "title": "Christmas Day",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1798243200000,
       "allDay": true,
