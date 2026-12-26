@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:46:14.616Z",
+  "updatedAt": "2026-12-26T18:42:50.481Z",
   "events": [
     {
       "startMs": 1798243200000,
@@ -49,6 +49,13 @@
       "title": "Barry’s membership restarts",
       "owner": "Amber",
       "cssClass": "cal-amber"
+    },
+    {
+      "startMs": 1799107200000,
+      "allDay": true,
+      "title": "Check Japan flights",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
     }
   ]
 }
