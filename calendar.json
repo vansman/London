@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-26T22:28:58.099Z",
+  "updatedAt": "2026-12-27T01:51:45.751Z",
   "events": [
-    {
-      "startMs": 1798243200000,
-      "allDay": true,
-      "title": "Boxing Day",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1798403400000,
       "allDay": false,
