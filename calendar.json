@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-27T23:57:52.472Z",
+  "updatedAt": "2026-12-28T05:58:48.229Z",
   "events": [
-    {
-      "startMs": 1798403400000,
-      "allDay": false,
-      "title": "New Zealand time",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1798416000000,
       "allDay": true,
@@ -47,6 +40,13 @@
       "startMs": 1799107200000,
       "allDay": true,
       "title": "Check Japan flights",
+      "owner": "Alex",
+      "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1799613000000,
+      "allDay": false,
+      "title": "New Zealand time",
       "owner": "Alex",
       "cssClass": "cal-alex"
     }
