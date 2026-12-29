@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-28T16:19:33.417Z",
+  "updatedAt": "2026-12-29T00:45:40.746Z",
   "events": [
-    {
-      "startMs": 1798416000000,
-      "allDay": true,
-      "title": "James' Birthday",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
-    {
-      "startMs": 1798416000000,
-      "allDay": true,
-      "title": "Caroline picking up her bike",
-      "owner": "Amber",
-      "cssClass": "cal-amber"
-    },
     {
       "startMs": 1798761600000,
       "allDay": true,
@@ -42,6 +28,13 @@
       "title": "Check Japan flights",
       "owner": "Alex",
       "cssClass": "cal-alex"
+    },
+    {
+      "startMs": 1799452800000,
+      "allDay": true,
+      "title": "Caroline picking up her bike",
+      "owner": "Amber",
+      "cssClass": "cal-amber"
     },
     {
       "startMs": 1799613000000,
