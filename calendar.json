@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2027-01-01T22:47:54.695Z",
+  "updatedAt": "2027-01-02T03:14:24.571Z",
   "events": [
-    {
-      "startMs": 1798761600000,
-      "allDay": true,
-      "title": "New Year's Day",
-      "owner": "Alex",
-      "cssClass": "cal-alex"
-    },
     {
       "startMs": 1799008200000,
       "allDay": false,
